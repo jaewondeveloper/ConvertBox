@@ -1,8 +1,25 @@
-# File Converter
+# ConvertBox
 
-브라우저에서 파일을 업로드하고 다른 형식으로 변환해 다운로드하는 웹 서비스입니다.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![Copyright](https://img.shields.io/badge/Copyright-%C2%A9%202026%20jaewondeveloper-2563eb?style=flat-square)](https://github.com/jaewondeveloper)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES5%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](static/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](static/index.html)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](static/style.css)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Pillow](https://img.shields.io/badge/Pillow-11.0%2B-324192?style=flat-square)](https://python-pillow.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Web-lightgrey?style=flat-square&logo=windows)](https://github.com/jaewondeveloper/ConvertBox)
 
-## 지원 범위 (MVP)
+브라우저·CLI에서 파일 형식을 변환하는 도구입니다. 웹 UI는 **서버 없이** `index.html`만 열어도 동작합니다.
+
+**Repository:** https://github.com/jaewondeveloper/ConvertBox
+
+## License
+
+이 프로젝트는 [MIT License](LICENSE) 하에 배포됩니다.  
+Copyright © 2026 [jaewondeveloper](https://github.com/jaewondeveloper)
+
+## 지원 범위
 
 | 카테고리 | 형식 | 비고 |
 |---------|------|------|
@@ -11,86 +28,63 @@
 | PDF | 이미지→PDF, PDF→TXT | img2pdf, pypdf |
 | 미디어 | MP3, MP4, WAV, WebM, MKV 등 | **FFmpeg** 필요 |
 
-Word/PPT/HWP 등 **오피스 문서**는 LibreOffice 등 별도 엔진이 필요해 아직 포함하지 않았습니다. 변환기를 `app/converters/`에 추가하는 방식으로 확장할 수 있습니다.
+Word/PPT/HWP 등 오피스 문서는 LibreOffice 등 별도 엔진이 필요해 아직 포함하지 않습니다.
 
 ## 웹 (서버 없음)
 
-**`static\index.html`** 을 더블클릭하거나, 프로젝트 루트의 **`ConvertBox.bat`** 을 실행합니다.
+`static\index.html` 더블클릭 또는 `ConvertBox.bat` 실행.
 
 ```cmd
-%USERPROFILE%\file-converter\ConvertBox.bat
+git clone https://github.com/jaewondeveloper/ConvertBox.git
+cd ConvertBox
+ConvertBox.bat
 ```
 
-별도 서버·설치 없이 브라우저에서 바로 열립니다. (PDF 변환 시 인터넷으로 jsPDF/pdf.js CDN 로드)
+- 파일은 PC에서만 처리되며 업로드되지 않습니다.
+- PDF 변환 시 jsPDF / pdf.js CDN 로드가 필요할 수 있습니다.
 
-`open-local.cmd` 는 ES 모듈 테스트용으로만 필요할 때 사용하면 됩니다.
+| 환경 | 지원 |
+|------|------|
+| **브라우저** | 이미지, CSV/JSON/TSV, 이미지→PDF, PDF→TXT |
+| **CLI** | FFmpeg 미디어, Excel, 전체 형식 |
 
-- **브라우저**: 이미지, CSV/JSON/TSV, 이미지→PDF, PDF→TXT
-- **CLI** (`convertbox.cmd`): FFmpeg 미디어, Excel, 전체 형식
+## CLI (CMD)
 
-PDF 변환 시 최초 1회 CDN(jsPDF/pdf.js) 로드가 필요할 수 있습니다.
-
-## 웹 (선택 · FastAPI 서버)
-
-서버 API가 필요할 때만 실행합니다.
-
-```powershell
-cd $HOME\file-converter
+```cmd
+git clone https://github.com/jaewondeveloper/ConvertBox.git
+cd ConvertBox
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+.venv\Scripts\pip install -r requirements.txt
 
-http://127.0.0.1:8000 — 현재 기본 UI는 로컬(서버 없음) 모드입니다.
-
-## CLI (CMD / PowerShell)
-
-웹과 동일한 변환 엔진을 터미널에서 사용합니다.
-
-```cmd
-cd %USERPROFILE%\file-converter
-convertbox.cmd convert C:\path\photo.png -t webp
-convertbox.cmd convert photo.png -t pdf -o C:\out\result.pdf
+convertbox.cmd convert photo.png -t webp
+convertbox.cmd convert photo.png -t pdf -o result.pdf
 convertbox.cmd targets png
 convertbox.cmd formats
 ```
 
-가상환경이 활성화된 경우:
-
-```powershell
-python -m app.cli convert .\sample.png -t webp
-python -m app.cli --help
-```
-
 | 명령 | 설명 |
 |------|------|
-| `convert <파일> -t <형식>` | 파일 변환 (`-o`로 출력 경로 지정) |
-| `targets <확장자>` | 해당 형식에서 변환 가능한 대상 목록 |
-| `formats` | 지원하는 모든 변환 쌍 출력 |
+| `convert <파일> -t <형식>` | 파일 변환 (`-o` 출력 경로) |
+| `targets <확장자>` | 변환 가능한 대상 목록 |
+| `formats` | 지원 변환 쌍 전체 |
 
 ### FFmpeg (오디오/비디오)
 
 [FFmpeg](https://ffmpeg.org/download.html) 설치 후 `ffmpeg`가 PATH에 있어야 합니다.
 
+## 웹 API (선택)
+
 ```powershell
-ffmpeg -version
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## API
-
-- `GET /api/formats` — 지원하는 (from → to) 목록
-- `GET /api/targets/{ext}` — 특정 확장자에서 변환 가능한 대상
-- `POST /api/convert` — `multipart/form-data`: `file`, `target_format`
+- `GET /api/formats` — 지원 (from → to) 목록
+- `GET /api/targets/{ext}` — 변환 가능 대상
+- `POST /api/convert` — `file`, `target_format`
 
 ## 새 변환기 추가
 
-1. `app/converters/base.py`를 상속하는 클래스 작성
-2. `pairs()`와 `convert()` 구현
+1. `app/converters/base.py` 상속
+2. `pairs()`, `convert()` 구현
 3. `app/converters/__init__.py`의 `ALL_CONVERTERS`에 등록
-
-## 다음 단계 아이디어
-
-- Docker + LibreOffice로 DOCX/PPTX/PDF 변환
-- Celery + Redis로 대용량 비동기 작업
-- 사용자 인증, 변환 이력, 요금제
